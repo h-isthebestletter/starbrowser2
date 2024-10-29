@@ -1197,23 +1197,23 @@ checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
 [[package]]
 name = "notan"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_backend",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_draw",
  "notan_egui",
- "notan_extra 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_extra 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_log",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_random",
  "notan_text",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
 ]
 
 [[package]]
@@ -1241,18 +1241,18 @@ dependencies = [
 [[package]]
 name = "notan_app"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "downcast-rs",
  "futures",
  "hashbrown 0.14.5",
  "indexmap",
  "log",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "parking_lot",
  "platter2",
 ]
@@ -1260,7 +1260,7 @@ dependencies = [
 [[package]]
 name = "notan_backend"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "notan_web",
  "notan_winit",
@@ -1275,20 +1275,20 @@ checksum = "fba391c0d35ad96e4c292187b2721a7e677c3d24bb0c8d2657c26931edbab25e"
 [[package]]
 name = "notan_core"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 
 [[package]]
 name = "notan_draw"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "log",
  "lyon",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_text",
  "serde",
  "serde_json",
@@ -1297,14 +1297,14 @@ dependencies = [
 [[package]]
 name = "notan_egui"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "bytemuck",
  "egui",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
 ]
 
 [[package]]
@@ -1320,16 +1320,16 @@ dependencies = [
 [[package]]
 name = "notan_extra"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "spin_sleep",
 ]
 
 [[package]]
 name = "notan_glow"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "bytemuck",
  "glow",
@@ -1337,7 +1337,7 @@ dependencies = [
  "image",
  "js-sys",
  "log",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -1345,15 +1345,15 @@ dependencies = [
 [[package]]
 name = "notan_glyph"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "bytemuck",
  "glyph_brush",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
 ]
 
 [[package]]
@@ -1374,13 +1374,13 @@ dependencies = [
 [[package]]
 name = "notan_graphics"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "bytemuck",
  "crevice_notan",
  "log",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "parking_lot",
 ]
 
@@ -1399,24 +1399,24 @@ dependencies = [
 [[package]]
 name = "notan_input"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "hashbrown 0.14.5",
  "log",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
 ]
 
 [[package]]
 name = "notan_log"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "console_log",
  "fern",
  "js-sys",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "time",
  "wasm-bindgen",
 ]
@@ -1438,7 +1438,7 @@ dependencies = [
 [[package]]
 name = "notan_macro"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "cfg_aliases 0.2.1",
  "glsl-to-spirv",
@@ -1461,7 +1461,7 @@ dependencies = [
 [[package]]
 name = "notan_math"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "glam",
 ]
@@ -1469,7 +1469,7 @@ dependencies = [
 [[package]]
 name = "notan_random"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "getrandom",
  "rand",
@@ -1479,15 +1479,15 @@ dependencies = [
 [[package]]
 name = "notan_text"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "hashbrown 0.14.5",
  "lazy_static",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "parking_lot",
 ]
 
@@ -1504,7 +1504,7 @@ dependencies = [
 [[package]]
 name = "notan_utils"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "instant",
  "log",
@@ -1513,15 +1513,15 @@ dependencies = [
 [[package]]
 name = "notan_web"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "console_error_panic_hook",
  "js-sys",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glow",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
@@ -1530,14 +1530,14 @@ dependencies = [
 [[package]]
 name = "notan_winit"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan/#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
 dependencies = [
  "glutin",
  "glutin-winit",
  "image",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan/)",
+ "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glow",
  "raw-window-handle",
  "winit",
