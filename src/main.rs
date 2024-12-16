@@ -4,7 +4,7 @@ use notan::math::{
     Quat, Vec3, Mat4
 };
 
-mod data_structs;
+// mod data_structs;
 mod sql;
 
 const STAR_VERT: ShaderSource = notan::include_vertex_shader!("src/star_vertex.glsl");
@@ -18,6 +18,10 @@ struct State {
     star_translation: Vec3,
     player_quaternion: Quat,
     mouse_captured: bool,
+    slow_mode: bool,
+    draw_lines: bool,
+    fullscreen: bool,
+    star_size_factor: f32,
 
     // rendering stuff
     window_size: (u32, u32),
@@ -36,6 +40,7 @@ struct State {
 #[uniform]
 struct Uniforms {
     star_translation: Vec3,
+    star_size_factor: f32,
     view_matrix: Mat4,
     proj_matrix: Mat4,
 }
@@ -58,8 +63,8 @@ fn setup(gfx: &mut Graphics) -> State {
         .with_vertex_info(&star_vertex_info)
         .with_point_size_available(true)
         .with_texture_location(0, "starTexture")
-        // .with_color_blend(BlendMode::NORMAL)
-        .with_alpha_blend(BlendMode::NORMAL)
+        // .with_color_blend(BlendMode::ADD)
+        .with_alpha_blend(BlendMode::ADD)
         .build()
         .unwrap();
 
@@ -101,6 +106,10 @@ fn setup(gfx: &mut Graphics) -> State {
         star_translation,
         player_quaternion,
         mouse_captured: true,
+        slow_mode: false,
+        draw_lines: true,
+        fullscreen: false,
+        star_size_factor: 1.0,
         // rendering stuff
         window_size: (1, 1),
         clear_options,
@@ -119,6 +128,7 @@ fn draw(gfx: &mut Graphics, state: &mut State) {
     let uniforms = gfx.create_uniform_buffer(1, "Uniforms")
         .with_data(&Uniforms {
             star_translation: state.star_translation,
+            star_size_factor: state.star_size_factor,
             view_matrix: Mat4::from_quat(state.player_quaternion) * Mat4::from_translation(state.star_translation),
             proj_matrix: Mat4::perspective_rh_gl(state.vertical_fov, state.window_size.0 as f32 / state.window_size.1 as f32, 0.001, 100000.0),
         })
@@ -134,10 +144,12 @@ fn draw(gfx: &mut Graphics, state: &mut State) {
         renderer.bind_buffers(&[&state.star_vbo, &uniforms]);
         renderer.draw(0, state.star_count / 5); // each star is f32x5
         // lines
-        renderer.set_primitive(DrawPrimitive::Lines);
-        renderer.set_pipeline(&state.line_pipeline);
-        renderer.bind_buffers(&[&state.line_vbo, &uniforms]);
-        renderer.draw(0, state.line_count / 3); // each line is f32x5
+        if state.draw_lines {
+            renderer.set_primitive(DrawPrimitive::Lines);
+            renderer.set_pipeline(&state.line_pipeline);
+            renderer.bind_buffers(&[&state.line_vbo, &uniforms]);
+            renderer.draw(0, state.line_count / 3); // each line is f32x5
+        }
     }
     renderer.end();
 
@@ -147,6 +159,8 @@ fn draw(gfx: &mut Graphics, state: &mut State) {
 fn update(app: &mut App, state: &mut State) {
     let backend: &mut dyn notan::app::Backend = app.backend::<notan::backend::DefaultBackend>().unwrap();
     state.window_size = backend.window().size();
+
+    // lock/unlock mouse
     backend.window().set_capture_cursor(state.mouse_captured);
     state.mouse_captured = !app.keyboard.is_down(KeyCode::LAlt);
     if state.mouse_captured {
@@ -154,53 +168,76 @@ fn update(app: &mut App, state: &mut State) {
     } else {
         app.window().set_cursor(CursorIcon::Default);
     }
-    let conj_quat = state.player_quaternion.conjugate();
 
+    // fullscreen
+    if app.keyboard.was_released(KeyCode::F11) {
+        state.fullscreen = !state.fullscreen;
+        app.window().set_fullscreen(state.fullscreen);
+    }
+    
+    // zoom
     if app.keyboard.is_down(KeyCode::Comma) {
         state.vertical_fov *= 1.024;
         state.vertical_fov = state.vertical_fov.min(std::f32::consts::PI);
     }
-
     if app.keyboard.is_down(KeyCode::Period) {
         state.vertical_fov *= 0.9765625;
     }
+    if app.keyboard.is_down(KeyCode::RBracket) {
+        state.star_size_factor *= 1.024;
+    }
+    if app.keyboard.is_down(KeyCode::LBracket) {
+        state.star_size_factor *= 0.9765625;
+    }
 
+    // move around slower (slow mode)
+    state.slow_mode = app.keyboard.is_down(KeyCode::LShift);
+    let speed_multiplier = if state.slow_mode { 0.01 } else { 1.0 };
+
+    // draw lines
+    if app.keyboard.was_released(KeyCode::Slash) {
+        state.draw_lines = !state.draw_lines;
+    }
+
+    // movement transformations
+    let conj_quat = state.player_quaternion.conjugate();
     // we're moving the stars, not the camera
     if app.keyboard.is_down(KeyCode::W) {
-        state.star_translation += conj_quat.mul_vec3(Vec3::Z);
+        state.star_translation += conj_quat.mul_vec3(Vec3::Z * speed_multiplier);
     }
     if app.keyboard.is_down(KeyCode::S) {
-        state.star_translation -= conj_quat.mul_vec3(Vec3::Z);
+        state.star_translation -= conj_quat.mul_vec3(Vec3::Z * speed_multiplier);
     }
     if app.keyboard.is_down(KeyCode::A) {
-        state.star_translation += conj_quat.mul_vec3(Vec3::X);
+        state.star_translation += conj_quat.mul_vec3(Vec3::X * speed_multiplier);
     }
     if app.keyboard.is_down(KeyCode::D) {
-        state.star_translation -= conj_quat.mul_vec3(Vec3::X);
+        state.star_translation -= conj_quat.mul_vec3(Vec3::X * speed_multiplier);
     }
     if app.keyboard.is_down(KeyCode::E) {
-        state.star_translation += conj_quat.mul_vec3(Vec3::Y);
+        state.star_translation += conj_quat.mul_vec3(Vec3::Y * speed_multiplier);
     }
     if app.keyboard.is_down(KeyCode::Q) {
-        state.star_translation -= conj_quat.mul_vec3(Vec3::Y);
+        state.star_translation -= conj_quat.mul_vec3(Vec3::Y * speed_multiplier);
     }
     if app.keyboard.was_pressed(KeyCode::Home) {
         state.star_translation = Vec3::ZERO;
     }
 
+    // rotation transformations
     let x_axis = conj_quat.mul_vec3(Vec3::X);
     let y_axis = conj_quat.mul_vec3(Vec3::Y);
-    // let z_axis = conj_quat.mul_vec3(Vec3::Z);
+    let z_axis = conj_quat.mul_vec3(Vec3::Z);
 
     let angle = 0.005 * state.vertical_fov; // radians per frame
     let mut transform_queue = vec![];
 
     if state.mouse_captured {
+        // mouse-controlled camera rotation
         transform_queue.push(Quat::from_axis_angle(x_axis, angle * app.mouse.motion_delta.1 as f32));
         transform_queue.push(Quat::from_axis_angle(y_axis, angle * app.mouse.motion_delta.0 as f32));
 
-        // backend.window().set_cursor_position(0.0, 0.0);
-
+        // keyboard-controlled camera rotation
         // if app.keyboard.is_down(KeyCode::W) {
         //     transform_queue.push(Quat::from_axis_angle(x_axis, -angle));
         // }
@@ -213,20 +250,26 @@ fn update(app: &mut App, state: &mut State) {
         // if app.keyboard.is_down(KeyCode::D) {
         //     transform_queue.push(Quat::from_axis_angle(y_axis, angle));
         // }
-        // if app.keyboard.is_down(KeyCode::E) {
-        //     transform_queue.push(Quat::from_axis_angle(z_axis, -angle * 2.0));
-        // }
-        // if app.keyboard.is_down(KeyCode::Q) {
-        //     transform_queue.push(Quat::from_axis_angle(z_axis, angle * 2.0));
-        // }
+        if app.keyboard.is_down(KeyCode::X) {
+            transform_queue.push(Quat::from_axis_angle(z_axis, -angle * 3.0));
+        }
+        if app.keyboard.is_down(KeyCode::Z) {
+            transform_queue.push(Quat::from_axis_angle(z_axis, angle * 3.0));
+        }
 
     }
+
+    // applying transformations
     for transform in transform_queue {
         state.player_quaternion = state.player_quaternion.mul_quat(transform);
     }
+    state.player_quaternion = state.player_quaternion.normalize();
 }
 
 #[notan_main]
 fn main() -> Result<(), String> {
-    notan::init_with(setup).add_plugin(notan::extra::FpsLimit::new(60)).update(update).draw(draw).build()
+    notan::init_with(setup).add_plugin(notan::extra::FpsLimit::new(60)).add_config(WindowConfig {
+        title: String::from("Notan star browser"),
+        ..Default::default()
+    }).update(update).draw(draw).build()
 }

@@ -6,9 +6,11 @@ layout(location = 2) in float inAbsMag;
 
 layout(location = 0) out vec3 fragColor;
 layout(location = 1) out float mag;
+layout(location = 2) out float pointSize;
 
 layout(set = 0, binding = 1) uniform Uniforms {
     vec3 starTranslation;
+    float starScale;
     mat4 viewMatrix;
     mat4 projMatrix;
 };
@@ -59,17 +61,25 @@ float absMagToMag(float absMag) {
 }
 
 float absMagToSize(float absMag) {
-    return clamp(
-        50.0 * pow(2.512, -0.3 * absMagToMag(absMag) - 1.5),
-        1.0,
-        200.0
-    );
+    // return clamp(
+    //     50.0 * pow(2.512, -0.3 * absMagToMag(absMag) - 1.5),
+    //     1.0,
+    //     200.0
+    // );
+
+    return 200.0 * pow(2.512, -0.3 * absMagToMag(absMag) - 1.8);
 }
 
 void main() {
     gl_Position = projMatrix * viewMatrix * vec4(inPos, 1.0);
     float temp = bvToTemp(inBV);
+
     fragColor = tempToColor(temp);
     mag = absMagToMag(inAbsMag);
-    gl_PointSize = absMagToSize(inAbsMag) * 4.0;
+    pointSize = absMagToSize(inAbsMag) * starScale;
+    if (pointSize < 4.0) {
+        gl_PointSize = 3.0;
+    } else {
+        gl_PointSize = pointSize;
+    }
 }

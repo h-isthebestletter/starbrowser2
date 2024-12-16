@@ -21,7 +21,7 @@
   in rec {
     devShells.${system}.default = pkgs.mkShell rec {
       buildInputs = (with pkgs; [
-        fish # shell
+        nushell # shell
         # throw packages here
         cargo
         cmake
@@ -49,7 +49,7 @@
       # shell
       shellHook = ''
         echo "cargo version: `${pkgs.cargo}/bin/cargo --version`"
-        exec ${pkgs.fish}/bin/fish
+        exec ${pkgs.nushell}/bin/nu
       '';
       # env vars
       LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath buildInputs}";
