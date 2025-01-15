@@ -210,12 +210,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 
 [[package]]
-name = "cfg_aliases"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
-
-[[package]]
 name = "cgl"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -417,22 +411,20 @@ checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 
 [[package]]
 name = "ecolor"
-version = "0.28.1"
+version = "0.27.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e6b451ff1143f6de0f33fc7f1b68fecfd2c7de06e104de96c4514de3f5396f8"
+checksum = "20930a432bbd57a6d55e07976089708d4893f3d556cf42a0d79e9e321fa73b10"
 dependencies = [
  "bytemuck",
- "emath",
 ]
 
 [[package]]
 name = "egui"
-version = "0.28.1"
+version = "0.27.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20c97e70a2768de630f161bb5392cbd3874fcf72868f14df0e002e82e06cb798"
+checksum = "584c5d1bf9a67b25778a3323af222dbe1a1feb532190e103901187f92c7fe29a"
 dependencies = [
  "ahash",
- "emath",
  "epaint",
  "nohash-hasher",
 ]
@@ -445,18 +437,18 @@ checksum = "60b1af1c220855b6ceac025d3f6ecdd2b7c4894bfe9cd9bda4fbb4bc7c0d4cf0"
 
 [[package]]
 name = "emath"
-version = "0.28.1"
+version = "0.27.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0a6a21708405ea88f63d8309650b4d77431f4bc28fb9d8e6f77d3963b51249e6"
+checksum = "e4c3a552cfca14630702449d35f41c84a0d15963273771c6059175a803620f3f"
 dependencies = [
  "bytemuck",
 ]
 
 [[package]]
 name = "epaint"
-version = "0.28.1"
+version = "0.27.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3f0dcc0a0771e7500e94cd1cb797bd13c9f23b9409bdc3c824e2cbc562b7fa01"
+checksum = "b381f8b149657a4acf837095351839f32cd5c4aec1817fc4df84e18d76334176"
 dependencies = [
  "ab_glyph",
  "ahash",
@@ -728,7 +720,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8fc93b03242719b8ad39fb26ed2b01737144ce7bd4bfc7adadcef806596760fe"
 dependencies = [
  "bitflags 1.3.2",
- "cfg_aliases 0.1.1",
+ "cfg_aliases",
  "cgl",
  "core-foundation",
  "dispatch",
@@ -750,7 +742,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "629a873fc04062830bfe8f97c03773bcd7b371e23bcc465d0a61448cd1588fa4"
 dependencies = [
- "cfg_aliases 0.1.1",
+ "cfg_aliases",
  "glutin",
  "raw-window-handle",
  "winit",
@@ -1197,23 +1189,23 @@ checksum = "2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451"
 [[package]]
 name = "notan"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27af34b08b8f61925fa62e3939f28730bc267feadf028f029dd8a2862bdd38ed"
 dependencies = [
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
  "notan_backend",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core",
  "notan_draw",
  "notan_egui",
- "notan_extra 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics",
+ "notan_input",
  "notan_log",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro",
+ "notan_math",
  "notan_random",
  "notan_text",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_utils",
 ]
 
 [[package]]
@@ -1228,31 +1220,12 @@ dependencies = [
  "hashbrown 0.14.5",
  "indexmap",
  "log",
- "notan_core 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_graphics 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_input 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_macro 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_math 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_utils 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "parking_lot",
- "platter2",
-]
-
-[[package]]
-name = "notan_app"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "downcast-rs",
- "futures",
- "hashbrown 0.14.5",
- "indexmap",
- "log",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_input 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core",
+ "notan_graphics",
+ "notan_input",
+ "notan_macro",
+ "notan_math",
+ "notan_utils",
  "parking_lot",
  "platter2",
 ]
@@ -1260,7 +1233,8 @@ dependencies = [
 [[package]]
 name = "notan_backend"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e46b8489021828ea64e2c13adb49a9a968e0bf212ede2d684850818fd7742154"
 dependencies = [
  "notan_web",
  "notan_winit",
@@ -1273,22 +1247,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fba391c0d35ad96e4c292187b2721a7e677c3d24bb0c8d2657c26931edbab25e"
 
 [[package]]
-name = "notan_core"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-
-[[package]]
 name = "notan_draw"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "31fdd377d88ff7ed2482aaf65f59f75b77601636f7762ca7226b6ef87a00929f"
 dependencies = [
  "log",
  "lyon",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics",
+ "notan_macro",
+ "notan_math",
  "notan_text",
  "serde",
  "serde_json",
@@ -1297,14 +1267,15 @@ dependencies = [
 [[package]]
 name = "notan_egui"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c75f772b10e5a927f54a864b84dd964fdcda84b55e63ce79fda48d8b7a67dabb"
 dependencies = [
  "bytemuck",
  "egui",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
+ "notan_core",
+ "notan_macro",
 ]
 
 [[package]]
@@ -1313,23 +1284,15 @@ version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "81a9218b719de3fc8b6225fd0db6d325aaa478ac7cdada701e0573381d473c6c"
 dependencies = [
- "notan_app 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "spin_sleep",
-]
-
-[[package]]
-name = "notan_extra"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
  "spin_sleep",
 ]
 
 [[package]]
 name = "notan_glow"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8335ad97f2c9eab5774c8c7316d7a0a0005a94d31ff20aa785e1aaef3669d16"
 dependencies = [
  "bytemuck",
  "glow",
@@ -1337,7 +1300,7 @@ dependencies = [
  "image",
  "js-sys",
  "log",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -1345,15 +1308,16 @@ dependencies = [
 [[package]]
 name = "notan_glyph"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bb3b27835b3dae322ff2be0dd650a044e2f46813de88d135d0c9e827837202a"
 dependencies = [
  "bytemuck",
  "glyph_brush",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_macro 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
+ "notan_graphics",
+ "notan_macro",
+ "notan_math",
 ]
 
 [[package]]
@@ -1365,22 +1329,9 @@ dependencies = [
  "bytemuck",
  "crevice_notan",
  "log",
- "notan_macro 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_math 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_utils 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "parking_lot",
-]
-
-[[package]]
-name = "notan_graphics"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "bytemuck",
- "crevice_notan",
- "log",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_utils 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_macro",
+ "notan_math",
+ "notan_utils",
  "parking_lot",
 ]
 
@@ -1392,31 +1343,21 @@ checksum = "877b834665f551de040d53e0fc16a78aa0ffe1d6db94b3def640736b09a1d33e"
 dependencies = [
  "hashbrown 0.14.5",
  "log",
- "notan_core 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
- "notan_math 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
-]
-
-[[package]]
-name = "notan_input"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "hashbrown 0.14.5",
- "log",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_core",
+ "notan_math",
 ]
 
 [[package]]
 name = "notan_log"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "44ebd26da10161efaf607fd60d34ce333ffa73f2339e9608321dea48ac78b1cc"
 dependencies = [
  "console_log",
  "fern",
  "js-sys",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
  "time",
  "wasm-bindgen",
 ]
@@ -1427,20 +1368,7 @@ version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2604bae7f0f8a0da36302f2e9f33d837129e1f5c4677dc5b345432e4780a91c"
 dependencies = [
- "cfg_aliases 0.1.1",
- "num",
- "proc-macro2",
- "quote",
- "spirv_cross",
- "syn 2.0.85",
-]
-
-[[package]]
-name = "notan_macro"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "cfg_aliases 0.2.1",
+ "cfg_aliases",
  "glsl-to-spirv",
  "num",
  "proc-macro2",
@@ -1459,17 +1387,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "notan_math"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "glam",
-]
-
-[[package]]
 name = "notan_random"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9afe234de70d8e7654bbda7e34ac112b54ec9b7c815fc8d19a1a45fa792d98f0"
 dependencies = [
  "getrandom",
  "rand",
@@ -1479,15 +1400,16 @@ dependencies = [
 [[package]]
 name = "notan_text"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "30f3f7dff9df064b2e469771959b1d13bf8bb50ec8890f07d5d5a77b199a9bfd"
 dependencies = [
  "hashbrown 0.14.5",
  "lazy_static",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
  "notan_glyph",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_math 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics",
+ "notan_math",
  "parking_lot",
 ]
 
@@ -1502,26 +1424,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "notan_utils"
-version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
-dependencies = [
- "instant",
- "log",
-]
-
-[[package]]
 name = "notan_web"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b9450cc80bed6b49e2474f5021f923774f0fb9b67afa5694ef4cfbcbae67900b"
 dependencies = [
  "console_error_panic_hook",
+ "futures-util",
  "js-sys",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
+ "notan_core",
  "notan_glow",
- "notan_graphics 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_graphics",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
@@ -1530,14 +1445,15 @@ dependencies = [
 [[package]]
 name = "notan_winit"
 version = "0.12.1"
-source = "git+https://github.com/h-isthebestletter/notan.git#f5e6d8efe10394d2ad990ad888e245f242ad71b6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "95509984caebcaf39276e2497656a9f0319c9251acd1845d970e840f2382ee32"
 dependencies = [
  "glutin",
  "glutin-winit",
  "image",
  "log",
- "notan_app 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
- "notan_core 0.12.1 (git+https://github.com/h-isthebestletter/notan.git)",
+ "notan_app",
+ "notan_core",
  "notan_glow",
  "raw-window-handle",
  "winit",
@@ -1548,7 +1464,7 @@ name = "notanstar"
 version = "0.1.0"
 dependencies = [
  "notan",
- "notan_extra 0.12.1 (registry+https://github.com/rust-lang/crates.io-index)",
+ "notan_extra",
  "rusqlite",
 ]
 
@@ -2716,7 +2632,7 @@ checksum = "9596d90b45384f5281384ab204224876e8e8bf7d58366d9b795ad99aa9894b94"
 dependencies = [
  "android-activity",
  "bitflags 1.3.2",
- "cfg_aliases 0.1.1",
+ "cfg_aliases",
  "core-foundation",
  "core-graphics",
  "dispatch",

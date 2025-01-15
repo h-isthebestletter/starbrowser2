@@ -6,6 +6,7 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-notan = { git = "https://github.com/h-isthebestletter/notan.git", features = ["extra"] }
+# notan = { git = "https://github.com/h-isthebestletter/notan.git", features = ["extra"] }
+notan = "0.12.1"
 notan_extra = "0.12.1"
 rusqlite = "0.32.1"

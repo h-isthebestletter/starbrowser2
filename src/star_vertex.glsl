@@ -1,18 +1,20 @@
 #version 450
 
-layout(location = 0) in vec3 inPos;
-layout(location = 1) in float inBV;
-layout(location = 2) in float inAbsMag;
+layout(location = 0) in vec2 instancePos;
+layout(location = 1) in vec3 inPos;
+layout(location = 2) in float inBV;
+layout(location = 3) in float inAbsMag;
 
 layout(location = 0) out vec3 fragColor;
 layout(location = 1) out float mag;
-layout(location = 2) out float pointSize;
+layout(location = 2) out vec2 texCoord;
 
-layout(set = 0, binding = 1) uniform Uniforms {
+layout(set = 0, binding = 2) uniform Uniforms {
     vec3 starTranslation;
     float starScale;
     mat4 viewMatrix;
     mat4 projMatrix;
+    mat4 projMatrix2d;
 };
 
 float saturate(float v) { return clamp(v, 0.0,       1.0);       }
@@ -60,26 +62,20 @@ float absMagToMag(float absMag) {
     );
 }
 
-float absMagToSize(float absMag) {
-    // return clamp(
-    //     50.0 * pow(2.512, -0.3 * absMagToMag(absMag) - 1.5),
-    //     1.0,
-    //     200.0
-    // );
-
-    return 200.0 * pow(2.512, -0.3 * absMagToMag(absMag) - 1.8);
+float magToSize(float mag) {
+    return 200.0 * pow(2.512, -0.3 * mag - 1.8);
 }
 
 void main() {
-    gl_Position = projMatrix * viewMatrix * vec4(inPos, 1.0);
-    float temp = bvToTemp(inBV);
-
-    fragColor = tempToColor(temp);
     mag = absMagToMag(inAbsMag);
-    pointSize = absMagToSize(inAbsMag) * starScale;
-    if (pointSize < 4.0) {
-        gl_PointSize = 3.0;
-    } else {
-        gl_PointSize = pointSize;
-    }
+    float starSize = magToSize(mag) * starScale;
+    vec4 clipSpacePos = projMatrix * viewMatrix * vec4(inPos, 1.0);
+    vec3 ndcPos = clipSpacePos.xyz / clipSpacePos.w;
+    ndcPos.xy += (projMatrix2d * vec4(instancePos, 0.0, 0.0) * starSize).xy;
+    gl_Position = vec4(ndcPos * clipSpacePos.w, clipSpacePos.w);
+
+    texCoord = instancePos + vec2(0.5);
+
+    float temp = bvToTemp(inBV);
+    fragColor = tempToColor(temp);
 }

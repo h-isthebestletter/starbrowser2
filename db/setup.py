@@ -188,17 +188,24 @@ do you want to delete it? Script cannot continue if not deleted. (y/n) ")
             cur.execute("INSERT INTO stars VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", row)
         conn.commit()
 
-    stmt2 = """
-        CREATE TABLE "lines" (
-        	"id"	INTEGER PRIMARY KEY NOT NULL,
-        	"hip"	TEXT NOT NULL
-        )
-    """
-    cur.execute(stmt2)
-    with open("db/starlines.txt", "r") as starlines:
-        lines = starlines.read()
-        for row in parse_lines(lines):
-            cur.execute("INSERT INTO lines VALUES(?, ?)", row)
+    for entry in os.scandir(os.path.join("db", "lines")):
+        if not entry.is_file(): continue
+        print(f"Importing lines {entry.name}...")
+
+        stmt2 = f"""
+            CREATE TABLE "{entry.name}" (
+            	"id"	INTEGER PRIMARY KEY NOT NULL,
+            	"hip"	TEXT NOT NULL
+            )
+        """
+        cur.execute(stmt2)
+
+        with open(os.path.join("db", "lines", entry.name), "r") as starlines:
+            lines = starlines.read()
+            for row in parse_lines(lines):
+                cur.execute(f"INSERT INTO {entry.name} VALUES(?, ?)", row)
+            print("Import complete.")
+
         conn.commit()
     conn.close()
 
