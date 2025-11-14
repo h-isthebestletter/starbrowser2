@@ -9,4 +9,5 @@ edition = "2021"
 # notan = { git = "https://github.com/h-isthebestletter/notan.git", features = ["extra"] }
 notan = "0.12.1"
 notan_extra = "0.12.1"
-rusqlite = "0.32.1"
+rusqlite = { version = "0.31", features = ["bundled"] }
+
